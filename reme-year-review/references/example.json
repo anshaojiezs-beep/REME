@@ -1,0 +1,235 @@
+{
+  "version": "1.0",
+  "source": "synthetic",
+  "coverage": "partial",
+  "year": 2026,
+  "timezone": "Asia/Shanghai",
+  "until": "2027-01-01T00:00:00+08:00",
+  "messages": [
+    {
+      "id": "demo-1",
+      "thread": "thread-0",
+      "time": "2026-01-03T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "小黑，帮我画一座云朵邮局吧。",
+      "body": "小黑，帮我画一座云朵邮局吧。"
+    },
+    {
+      "id": "demo-2",
+      "thread": "thread-0",
+      "time": "2026-01-04T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "这两张邮票再对齐一个像素。",
+      "body": "这两张邮票再对齐一个像素。"
+    },
+    {
+      "id": "demo-3",
+      "thread": "thread-0",
+      "time": "2026-02-05T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "两个信箱的间距也要一样。",
+      "body": "两个信箱的间距也要一样。"
+    },
+    {
+      "id": "demo-4",
+      "thread": "thread-1",
+      "time": "2026-02-06T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "周一也要上班吗，哈哈。",
+      "body": "周一也要上班吗，哈哈。"
+    },
+    {
+      "id": "demo-5",
+      "thread": "thread-1",
+      "time": "2026-03-07T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "云朵能不能寄到海底？",
+      "body": "云朵能不能寄到海底？"
+    },
+    {
+      "id": "demo-6",
+      "thread": "thread-1",
+      "time": "2026-03-08T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "邮票边上留些空白，配色再淡一点。",
+      "body": "邮票边上留些空白，配色再淡一点。"
+    },
+    {
+      "id": "demo-7",
+      "thread": "thread-2",
+      "time": "2026-04-09T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "假如花园里的信会发芽呢？",
+      "body": "假如花园里的信会发芽呢？"
+    },
+    {
+      "id": "demo-8",
+      "thread": "thread-2",
+      "time": "2026-04-10T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "等等，还是换回第一版。",
+      "body": "等等，还是换回第一版。"
+    },
+    {
+      "id": "demo-9",
+      "thread": "thread-2",
+      "time": "2026-05-11T00:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "再来一版，给月亮留一盏灯。",
+      "body": "再来一版，给月亮留一盏灯。"
+    },
+    {
+      "id": "demo-10",
+      "thread": "thread-3",
+      "time": "2026-05-12T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "照旧，开一扇圆窗。",
+      "body": "照旧，开一扇圆窗。"
+    },
+    {
+      "id": "demo-11",
+      "thread": "thread-3",
+      "time": "2026-06-13T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "谢谢你，慢慢来。",
+      "body": "谢谢你，慢慢来。"
+    },
+    {
+      "id": "demo-12",
+      "thread": "thread-3",
+      "time": "2026-06-14T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "为什么地图上的北方在上面？",
+      "body": "为什么地图上的北方在上面？"
+    },
+    {
+      "id": "demo-13",
+      "thread": "thread-4",
+      "time": "2026-07-15T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "帮我修复地图的报错。",
+      "body": "帮我修复地图的报错。"
+    },
+    {
+      "id": "demo-14",
+      "thread": "thread-4",
+      "time": "2026-07-16T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "现在就开始画地图。",
+      "body": "现在就开始画地图。"
+    },
+    {
+      "id": "demo-15",
+      "thread": "thread-4",
+      "time": "2026-08-17T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "太棒了，花园开花了！",
+      "body": "太棒了，花园开花了！"
+    },
+    {
+      "id": "demo-16",
+      "thread": "thread-5",
+      "time": "2026-08-18T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "我相信你，加油！",
+      "body": "我相信你，加油！"
+    },
+    {
+      "id": "demo-17",
+      "thread": "thread-5",
+      "time": "2026-09-19T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "先画花园，再画地图。",
+      "body": "先画花园，再画地图。"
+    },
+    {
+      "id": "demo-18",
+      "thread": "thread-5",
+      "time": "2026-09-20T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "按清单逐项验收吧。",
+      "body": "按清单逐项验收吧。"
+    },
+    {
+      "id": "demo-19",
+      "thread": "thread-6",
+      "time": "2026-10-21T00:11:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "再来一版。",
+      "body": "再来一版。"
+    },
+    {
+      "id": "demo-20",
+      "thread": "thread-6",
+      "time": "2026-10-21T00:25:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "再来一版。",
+      "body": "再来一版。"
+    },
+    {
+      "id": "demo-21",
+      "thread": "thread-6",
+      "time": "2026-10-21T00:39:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "再来一版。",
+      "body": "再来一版。"
+    },
+    {
+      "id": "demo-22",
+      "thread": "thread-7",
+      "time": "2026-11-24T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "很好，但是地图上的花园还差一朵花。",
+      "body": "很好，但是地图上的花园还差一朵花。"
+    },
+    {
+      "id": "demo-23",
+      "thread": "thread-7",
+      "time": "2026-12-25T15:22:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "最后一封信，寄给明年的自己。",
+      "body": "最后一封信，寄给明年的自己。"
+    },
+    {
+      "id": "demo-24",
+      "thread": "extra0",
+      "time": "2026-04-23T18:14:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "你画的邮票太棒了，连小猫都有邮戳！",
+      "body": "你画的邮票太棒了，连小猫都有邮戳！"
+    },
+    {
+      "id": "demo-25",
+      "thread": "extra1",
+      "time": "2026-05-23T18:14:00+08:00",
+      "origin": "authored",
+      "role": "user",
+      "text": "这次的动画很自然，我很喜欢。",
+      "body": "这次的动画很自然，我很喜欢。"
+    }
+  ]
+}

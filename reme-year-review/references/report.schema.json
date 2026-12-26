@@ -1,0 +1,5850 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "scope": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "enum": [
+      "1.0"
+     ]
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "year": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9999
+    },
+    "timezone": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "coverage": {
+     "type": "string",
+     "enum": [
+      "partial",
+      "full",
+      "unavailable"
+     ]
+    },
+    "until": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+    }
+   },
+   "required": [
+    "version",
+    "source",
+    "year",
+    "timezone",
+    "coverage",
+    "until"
+   ],
+   "additionalProperties": false
+  },
+  "rules": {
+   "type": "object",
+   "properties": {
+    "phrases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "variants": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        }
+       }
+      },
+      "required": [
+       "label",
+       "variants"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 5
+    },
+    "keywords": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "maxItems": 4
+    },
+    "topics": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "maxItems": 5
+    },
+    "repeat": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "pattern": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "maxItems": 2
+    }
+   },
+   "required": [
+    "phrases",
+    "keywords",
+    "topics",
+    "repeat",
+    "pattern"
+   ],
+   "additionalProperties": false
+  },
+  "answers": {
+   "type": "object",
+   "properties": {
+    "00.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "first": {
+           "type": "string",
+           "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+          },
+          "last": {
+           "type": "string",
+           "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+          },
+          "months": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         "required": [
+          "first",
+          "last",
+          "months"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "00.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "01.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "01.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "01.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "02.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "02.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "03.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "messages": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "messages"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "03.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "threads": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "characters": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "threads",
+          "characters"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "03.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "days": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "days"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "04.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "04.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "05.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "05.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "06.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 5
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "06.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "exact": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "grouped": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         "required": [
+          "exact",
+          "grouped"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 5
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "06.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 5
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "peakDays": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+           }
+          },
+          "peakCount": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "peakDays",
+          "peakCount"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "midnight": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "midnight"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "peakHours": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "hourCount": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "peakHours",
+          "hourCount"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.04": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "streak": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "ranges": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+           }
+          }
+         },
+         "required": [
+          "streak",
+          "ranges"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.05": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review",
+        "verified"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "maxThread": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "maxThread"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "07.06": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "repeatCount": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "repeatCount"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "08.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "08.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "09.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 3
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "09.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "patternCount": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "patternCount"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 3
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "09.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 3
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.04": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.05": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.06": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.07": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.08": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.09": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.10": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.11": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.12": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.13": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.14": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.15": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "10.16": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 2
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "11.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 4
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "11.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "11.03": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "keywords": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         "required": [
+          "keywords"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "12.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "12.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "topics": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "denominator": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "percent": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         "required": [
+          "topics",
+          "denominator",
+          "percent"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "13.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "13.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "14.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "14.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "15.01": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "15.02": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "unavailable",
+        "missing_time",
+        "uncertain",
+        "private",
+        "no_match",
+        "review"
+       ]
+      },
+      "metrics": {
+       "type": "object",
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "quotes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ref": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 200
+            },
+            "start": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "end": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4000
+            }
+           },
+           "required": [
+            "ref",
+            "start",
+            "end",
+            "time",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "observation": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "quotes",
+         "observation"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 16
+      },
+      "share": {
+       "type": "string",
+       "enum": [
+        "blocked"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "metrics",
+      "items",
+      "share"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "00.01",
+    "00.02",
+    "01.01",
+    "01.02",
+    "01.03",
+    "02.01",
+    "02.02",
+    "03.01",
+    "03.02",
+    "03.03",
+    "04.01",
+    "04.02",
+    "05.01",
+    "05.02",
+    "06.01",
+    "06.02",
+    "06.03",
+    "07.01",
+    "07.02",
+    "07.03",
+    "07.04",
+    "07.05",
+    "07.06",
+    "08.01",
+    "08.02",
+    "09.01",
+    "09.02",
+    "09.03",
+    "10.01",
+    "10.02",
+    "10.03",
+    "10.04",
+    "10.05",
+    "10.06",
+    "10.07",
+    "10.08",
+    "10.09",
+    "10.10",
+    "10.11",
+    "10.12",
+    "10.13",
+    "10.14",
+    "10.15",
+    "10.16",
+    "11.01",
+    "11.02",
+    "11.03",
+    "12.01",
+    "12.02",
+    "13.01",
+    "13.02",
+    "14.01",
+    "14.02",
+    "15.01",
+    "15.02"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "scope",
+  "rules",
+  "answers"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,104 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string",
+   "enum": [
+    "1.0"
+   ]
+  },
+  "source": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "year": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9999
+  },
+  "timezone": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "coverage": {
+   "type": "string",
+   "enum": [
+    "partial",
+    "full",
+    "unavailable"
+   ]
+  },
+  "until": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+  },
+  "messages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "thread": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "user"
+      ]
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "authored",
+       "legacy"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000000
+     },
+     "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000000
+     }
+    },
+    "required": [
+     "id",
+     "thread",
+     "time",
+     "role",
+     "origin",
+     "text",
+     "body"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "version",
+  "source",
+  "year",
+  "timezone",
+  "coverage",
+  "until",
+  "messages"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "phrases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "variants": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     }
+    },
+    "required": [
+     "label",
+     "variants"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 5
+  },
+  "keywords": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+   },
+   "maxItems": 4
+  },
+  "topics": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+   },
+   "maxItems": 5
+  },
+  "repeat": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "pattern": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+   },
+   "maxItems": 2
+  }
+ },
+ "required": [
+  "phrases",
+  "keywords",
+  "topics",
+  "repeat",
+  "pattern"
+ ],
+ "additionalProperties": false
+}
